@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angkringan Pendopo — Daftar Menu Makanan &amp; Minuman</title>
+  <meta name="description" content="Daftar menu lengkap makanan dan minuman Angkringan Pendopo: Penyetan Pendopo, Spesial Bebek Khas Madura Warung Trethan Dhibik, Aneka Jus Buah, Es Segar, dan Minuman Seduh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Hero / Header -->
+  <header class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="brand-badge">
+        <span class="dot"></span>
+        <span>Menu Digital • Mudah, Cepat &amp; Praktis</span>
+      </div>
+
+      <div class="brand-lockup">
+        <svg class="pendopo-logo" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 12L40 4L56 12L74 24H6L24 12Z" fill="#D99B43" stroke="#FFF8EE" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 24H68L76 31H4L12 24Z" fill="#B57422" stroke="#FFF8EE" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="16" y="31" width="4" height="17" rx="1" fill="#FFF8EE"/>
+          <rect x="30" y="31" width="4" height="17" rx="1" fill="#FFF8EE"/>
+          <rect x="46" y="31" width="4" height="17" rx="1" fill="#FFF8EE"/>
+          <rect x="60" y="31" width="4" height="17" rx="1" fill="#FFF8EE"/>
+          <rect x="10" y="48" width="60" height="4" rx="2" fill="#D99B43"/>
+        </svg>
+        <div>
+          <h1 class="hero-title">Angkringan <span>Pendopo</span></h1>
+          <p class="hero-subtitle">Penyetan Pendopo • Bebek Khas Madura • Jus Buah &amp; Minuman Segar</p>
+        </div>
+      </div>
+
+      <!-- Featured Visual Strip -->
+      <div class="featured-strip" aria-label="Menu unggulan Angkringan Pendopo">
+        <a href="#sec-penyet-reguler" class="featured-chip">
+          <img src="assets/ayam-penyet.jpg" alt="Ayam Penyet Sambal Segar" loading="eager" />
+          <div>
+            <strong>Penyetan Pendopo</strong>
+            <span>Mulai Rp 7.000</span>
+          </div>
+        </a>
+        <a href="#sec-bebek-madura" class="featured-chip">
+          <img src="assets/bebek-madura.jpg" alt="Nasi Bebek Bumbu Hitam Khas Madura" loading="eager" />
+          <div>
+            <strong>Bebek Bumbu Hitam</strong>
+            <span>Khas Madura</span>
+          </div>
+        </a>
+        <a href="#sec-minuman-spesial" class="featured-chip">
+          <img src="assets/es-campur.jpg" alt="Es Campur & Es Kuwut" loading="eager" />
+          <div>
+            <strong>Es Campur &amp; Kuwut</strong>
+            <span>Mulai Rp 7.000</span>
+          </div>
+        </a>
+        <a href="#sec-jus-buah" class="featured-chip">
+          <img src="assets/jus-naga.jpg" alt="Jus Buah Segar" loading="eager" />
+          <div>
+            <strong>Aneka Jus &amp; Seduh</strong>
+            <span>Mulai Rp 1.000</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Filter Bar -->
+  <div class="sticky-controls" id="stickyControls">
+    <div class="container">
+      <div class="controls-top">
+        <!-- Main Type Tabs -->
+        <div class="type-tabs" role="tablist" aria-label="Filter jenis menu">
+          <button type="button" class="type-tab active" data-type="all" role="tab" aria-selected="true">
+            Semua Menu
+          </button>
+          <button type="button" class="type-tab" data-type="makanan" role="tab" aria-selected="false">
+            🍛 Makanan
+          </button>
+          <button type="button" class="type-tab" data-type="minuman" role="tab" aria-selected="false">
+            🥤 Minuman
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari makanan / minuman (misal: Bebek, Paket 14, Gurame, Es Kuwut)..."
+            autocomplete="off"
+            aria-label="Cari menu makanan atau minuman"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+        </div>
+      </div>
+
+      <!-- Quick Section Jump Pills -->
+      <nav class="section-nav" id="sectionNav" aria-label="Navigasi kategori menu">
+        <a href="#sec-penyet-reguler" class="sec-pill" data-sec-type="makanan">Penyet Reguler</a>
+        <a href="#sec-penyet-paket" class="sec-pill" data-sec-type="makanan">Spesial Paket (1–72)</a>
+        <a href="#sec-bebek-madura" class="sec-pill" data-sec-type="makanan">Bebek Khas Madura</a>
+        <a href="#sec-minuman-spesial" class="sec-pill" data-sec-type="minuman">Minuman Spesial</a>
+        <a href="#sec-jus-buah" class="sec-pill" data-sec-type="minuman">Jus Buah &amp; Pop Ice</a>
+        <a href="#sec-minuman-seduh" class="sec-pill" data-sec-type="minuman">Minuman Seduh</a>
+        <a href="#sec-minuman-trethan" class="sec-pill" data-sec-type="minuman">Minuman Trethan</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <div id="searchStatus" class="search-status hidden" aria-live="polite"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🍽️</div>
+      <h3>Menu tidak ditemukan</h3>
+      <p>Coba gunakan kata kunci lain seperti <strong>Ayam</strong>, <strong>Bebek</strong>, <strong>Gurame</strong>, <strong>Alpukat</strong>, atau <strong>Kopi</strong>.</p>
+      <button type="button" id="resetFilterBtn" class="btn-secondary">Tampilkan Semua Menu</button>
+    </div>
+
+    <!-- ==================== MAKANAN ==================== -->
+    <div class="category-group" data-group="makanan">
+      <div class="group-divider">
+        <span class="group-tag">DAFTAR MAKANAN</span>
+      </div>
+
+      <!-- 1. Penyet Reguler -->
+      <section class="menu-section" id="sec-penyet-reguler" data-type="makanan">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label">Penyetan Pendopo</span>
+            <h2>Penyet Reguler <small>(Goreng / Bakar)</small></h2>
+            <p class="section-desc">Disajikan lengkap dengan sambal penyet segar &amp; lalapan. Pilih porsi <strong>Lauk + Nasi</strong> atau <strong>Lauk Saja</strong>.</p>
+          </div>
+          <div class="photo-trio" aria-hidden="true">
+            <img src="assets/bebek-penyet.jpg" alt="Bebek Penyet" loading="lazy" />
+            <img src="assets/gurame-bakar.jpg" alt="Gurame Bakar" loading="lazy" />
+            <img src="assets/nila-goreng.jpg" alt="Nila Goreng" loading="lazy" />
+          </div>
+        </div>
+        <div class="reguler-grid" id="regulerGrid"></div>
+      </section>
+
+      <!-- 2. Spesial Paket 1 - 72 -->
+      <section class="menu-section" id="sec-penyet-paket" data-type="makanan">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label">Penyetan Pendopo</span>
+            <h2>Spesial Paket Komplit <small>(Paket 1 – 72)</small></h2>
+            <p class="section-desc">Paket hemat sudah termasuk <strong>Nasi Putih + Lauk Utama + Lauk Pendamping + Es Teh</strong>.</p>
+          </div>
+          <div class="photo-trio" aria-hidden="true">
+            <img src="assets/lele-penyet.jpg" alt="Lele Penyet" loading="lazy" />
+            <img src="assets/kulit-crispy.jpg" alt="Kulit Crispy" loading="lazy" />
+            <img src="assets/usus-goreng.jpg" alt="Usus Goreng" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Lauk Filter Chips for 72 Packages -->
+        <div class="paket-filters" id="paketFilters" aria-label="Filter lauk utama paket penyet"></div>
+
+        <div class="paket-grid" id="paketGrid"></div>
+
+        <div class="paket-toggle-wrap" id="paketToggleWrap">
+          <button type="button" class="btn-outline" id="toggleAllPaketBtn">
+            Lihat Semua 72 Paket
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Warung Trethan Dhibik - Spesial Bebek Khas Madura -->
+      <section class="menu-section" id="sec-bebek-madura" data-type="makanan">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label tenant-madura">Warung Trethan Dhibik</span>
+            <h2>Spesial Bebek Khas Madura</h2>
+            <p class="section-desc">Racikan rempah bumbu hitam khas Madura yang gurih meresap, bebek ungkep goreng, ayam kampung &amp; nasi goreng.</p>
+          </div>
+          <div class="single-spot-photo">
+            <img src="assets/bebek-madura.jpg" alt="Nasi Bebek Bumbu Hitam Besar" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="subcat-columns">
+          <div class="subcat-box" id="trethanUtamaBox">
+            <h3 class="subcat-title">Menu Utama <span>Dengan Nasi</span></h3>
+            <div class="simple-list" id="trethanUtamaList"></div>
+          </div>
+          <div class="subcat-box" id="trethanAlacarteBox">
+            <h3 class="subcat-title">Alacarte <span>Lauk / Tambahan</span></h3>
+            <div class="simple-list" id="trethanAlacarteList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== MINUMAN ==================== -->
+    <div class="category-group" data-group="minuman">
+      <div class="group-divider">
+        <span class="group-tag group-tag-drink">DAFTAR MINUMAN</span>
+      </div>
+
+      <!-- 4. Menu Spesial Minuman -->
+      <section class="menu-section" id="sec-minuman-spesial" data-type="minuman">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label tenant-drink">Menu Spesial</span>
+            <h2>Minuman Segar Favorit</h2>
+            <p class="section-desc">Pelepas dahaga paling favorit di Angkringan Pendopo.</p>
+          </div>
+        </div>
+        <div class="special-drink-grid" id="specialDrinkGrid"></div>
+      </section>
+
+      <!-- 5. Jus Buah & Pop Ice -->
+      <section class="menu-section" id="sec-jus-buah" data-type="minuman">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label tenant-drink">Spesial Jus Buah &amp; Minuman</span>
+            <h2>Jus Buah Segar &amp; Pop Ice</h2>
+            <p class="section-desc">Dibuat dari buah segar pilihan yang diblender dingin.</p>
+          </div>
+          <div class="photo-duo" aria-hidden="true">
+            <img src="assets/jus-naga.jpg" alt="Jus Buah Naga" loading="lazy" />
+            <img src="assets/pop-ice.jpg" alt="Aneka Pop Ice" loading="lazy" />
+          </div>
+        </div>
+        <div class="two-col-menu" id="jusBuahList"></div>
+      </section>
+
+      <!-- 6. Minuman Seduh -->
+      <section class="menu-section" id="sec-minuman-seduh" data-type="minuman">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label tenant-drink">Spesial Minuman</span>
+            <h2>Minuman Seduh <small>(Es / Panas)</small></h2>
+            <p class="section-desc">Kopi, cokelat, susu jahe hangat, hingga es teh manis teman nongkrong di pendopo.</p>
+          </div>
+          <div class="photo-duo" aria-hidden="true">
+            <img src="assets/kopi-seduh.jpg" alt="Kopi Hitam Seduh" loading="lazy" />
+            <img src="assets/susu-hangat.jpg" alt="Susu Hangat" loading="lazy" />
+          </div>
+        </div>
+        <div class="two-col-menu" id="minumanSeduhList"></div>
+      </section>
+
+      <!-- 7. Minuman Warung Trethan Dhibik -->
+      <section class="menu-section" id="sec-minuman-trethan" data-type="minuman">
+        <div class="section-header">
+          <div>
+            <span class="tenant-label tenant-madura">Warung Trethan Dhibik</span>
+            <h2>Minuman &amp; Es Cendol Sehat</h2>
+            <p class="section-desc">Pilihan minuman segar pendamping bebek bumbu hitam, termasuk Es Cendol Sehat tanpa santan.</p>
+          </div>
+        </div>
+        <div class="two-col-menu" id="minumanTrethanList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>Angkringan Pendopo</h3>
+        <p>Tempat makan &amp; nongkrong santai — Penyetan Pendopo, Spesial Bebek Khas Madura (Warung Trethan Dhibik), Jus Buah, &amp; Aneka Minuman Seduh.</p>
+      </div>
+      <div class="footer-contact">
+        <p><strong>Kontak Tenant Bebek Madura:</strong></p>
+        <p>IG: <code>@warungtrethandhibik</code> • WA: <a href="https://wa.me/6281326761725" target="_blank" rel="noopener">0813-2676-1725</a></p>
+        <p class="price-note">* Harga dalam ribuan rupiah (contoh: 20k = Rp 20.000). Ketuk tombol <strong>+</strong> pada menu untuk mencatat pesanan meja Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Order Calculator Bar -->
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="container cart-bar-inner">
+      <div class="cart-bar-info">
+        <span class="cart-count-badge" id="cartCountBadge">0</span>
+        <div>
+          <strong id="cartTotalText">Rp 0</strong>
+          <span class="cart-sub">Catatan Pesanan Meja</span>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="openCartBtn">
+        Lihat Pesanan
+      </button>
+    </div>
+  </div>
+
+  <!-- Order Summary Modal -->
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="cartModalTitle">Catatan Pesanan</h3>
+          <p>Tunjukkan ke kasir/pelayan saat memesan</p>
+        </div>
+        <button type="button" class="icon-close" id="closeCartBtn" aria-label="Tutup catatan pesanan">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-input-row">
+          <label for="customerNameInput">Nama / Nomor Meja (opsional):</label>
+          <input type="text" id="customerNameInput" placeholder="Contoh: Meja 4 - Budi" />
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-total-row">
+          <span>Estimasi Total</span>
+          <strong id="modalTotalAmount">Rp 0</strong>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-danger-ghost" id="clearCartBtn">Kosongkan</button>
+          <button type="button" class="btn-primary" id="copyOrderBtn">Salin Daftar Pesanan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
